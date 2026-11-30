@@ -131,6 +131,11 @@ function shouldCaptureScroll(delta) {
   return delta < 0 && expansionProgress > 0 && (!expandedSection || expandedSection.scrollTop <= 0);
 }
 
+document.querySelector(".scroll-cue")?.addEventListener("click", () => {
+  const { coverScroll } = getGradientSettings();
+  advanceGradientExpansion(coverScroll);
+});
+
 window.addEventListener("wheel", (event) => {
   const delta = event.deltaMode === WheelEvent.DOM_DELTA_LINE
     ? event.deltaY * 16

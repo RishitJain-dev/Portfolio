@@ -174,6 +174,77 @@ h2.bio {
     filter: blur(6px);
 }
 
+.scroll-cue {
+	position: fixed;
+	right: clamp(1rem, 3vw, 2.5rem);
+	bottom: clamp(1rem, 3vw, 2.5rem);
+	z-index: 3;
+	display: grid;
+	width: clamp(6.5rem, 12vw, 8rem);
+	aspect-ratio: 1;
+	place-items: center;
+	padding: 0;
+	border: 1px solid rgba(44, 38, 39, 0.22);
+	border-radius: 50%;
+	background: rgba(245, 237, 240, 0.48);
+	color: #2c2627;
+	cursor: pointer;
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	transition: opacity 0.3s ease, visibility 0.3s ease, background-color 0.2s ease;
+}
+
+.scroll-cue:hover,
+.scroll-cue:focus-visible {
+	background: rgba(245, 237, 240, 0.78);
+}
+
+.scroll-cue:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
+}
+
+.scroll-cue-ring {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	animation: scroll-cue-rotate 24s linear infinite;
+	fill: currentColor;
+	font-family: "BBH Hegarty", Georgia, serif;
+	font-size: 8px;
+	letter-spacing: 1.2px;
+}
+
+.scroll-cue-arrow {
+	width: 1.7rem;
+	height: 1.7rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.5;
+}
+
+@keyframes scroll-cue-rotate {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+body.is-gradient-expanded .scroll-cue {
+	visibility: hidden;
+	opacity: 0;
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.scroll-cue-ring {
+		animation: none;
+	}
+}
+
 html {
 	scroll-behavior: smooth;
 }
