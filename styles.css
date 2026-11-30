@@ -4,8 +4,7 @@
 	--gradient-width-percent: 240%;
 	--text-below-gradient: clamp(204px, calc(100vh - 700px), 300px);
 	--gradient-start-scale: 1;
-	--gradient-expand-amount: 5.5;
-	--gradient-cover-scroll: 800px;
+	--gradient-cover-scroll: 320px;
 	--gradient-expand-speed: 1.0;
 	--gradient-scale: 1;
 	--projects-background: #3f2d2d;
@@ -308,7 +307,6 @@ html {
 	align-items: center;
 	gap: clamp(1rem, 4vw, 2rem);
 	padding: clamp(1.25rem, 4vw, 2.25rem);
-	border: 1px solid rgba(245, 237, 240, 0.18);
 	border-radius: 1.5rem;
 	background: rgba(44, 30, 30, 0.72);
 	color: #f5edf0;
@@ -324,7 +322,6 @@ html {
 }
 
 .extras-feature:focus-visible {
-	outline: 2px solid #f5edf0;
 	outline-offset: 4px;
 }
 
@@ -749,7 +746,7 @@ html {
 @media (min-width: 1500px) {
 	.expanded-section {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		align-content: center;
+		align-content: start;
 	}
 
 	.project {

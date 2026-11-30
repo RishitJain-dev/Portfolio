@@ -78,8 +78,7 @@ function getGradientSettings() {
   const styles = getComputedStyle(root);
   return {
     startScale: Number.parseFloat(styles.getPropertyValue("--gradient-start-scale")) || 1,
-    expandAmount: Number.parseFloat(styles.getPropertyValue("--gradient-expand-amount")) || 1.8,
-    coverScroll: Number.parseFloat(styles.getPropertyValue("--gradient-cover-scroll")) || 800,
+    coverScroll: Number.parseFloat(styles.getPropertyValue("--gradient-cover-scroll")) || 320,
     expandSpeed: Number.parseFloat(styles.getPropertyValue("--gradient-expand-speed")) || 1.4,
   };
 }
@@ -87,9 +86,14 @@ function getGradientSettings() {
 function updateGradientScale() {
   if (!gradient) return;
 
-  const { startScale, expandAmount, expandSpeed } = getGradientSettings();
+  const { startScale, expandSpeed } = getGradientSettings();
   const eased = easeOutCubic(expansionProgress ** expandSpeed);
-  const scale = startScale + expandAmount * eased;
+  const bounds = gradient.getBoundingClientRect();
+  const centerY = bounds.top + bounds.height / 2;
+  const verticalScale = 2 * Math.max(centerY, window.innerHeight - centerY) / gradient.offsetHeight;
+  const horizontalScale = window.innerWidth / gradient.offsetWidth;
+  const expandedScale = Math.max(startScale, verticalScale, horizontalScale) * 1.05;
+  const scale = startScale + (expandedScale - startScale) * eased;
 
   root.style.setProperty("--gradient-scale", scale.toFixed(4));
   gradient.style.transform = `scale(${scale.toFixed(4)})`;
