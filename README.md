@@ -2,7 +2,7 @@
 
 A personal portfolio for me, Rishit Jain.
 
-View Live on (click)[https://rishitjain-dev.github.io/Portfolio/]
+View Live on [click](https://rishitjain-dev.github.io/Portfolio/])
 
 <img width="1861" height="849" alt="Screenshot 2026-11-23 203247" src="https://github.com/user-attachments/assets/ab463ac9-bfea-4d4f-8eb6-8b854754a821" />
 
