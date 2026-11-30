@@ -2,7 +2,9 @@
 	--gradient-start-height-percent: 100%;
 	--gradient-expanded-height-percent: 800%;
 	--gradient-width-percent: 240%;
-	--text-below-gradient: clamp(204px, calc(100vh - 700px), 300px);
+	--hero-position: min(64vh, calc(100vh - 16rem));
+	--gradient-height: clamp(8rem, 22vh, 16rem);
+	--gradient-gap: 6rem;
 	--gradient-start-scale: 1;
 	--gradient-cover-scroll: 320px;
 	--gradient-expand-speed: 1.0;
@@ -47,6 +49,8 @@ body.is-gradient-expanded::before {
   box-sizing: border-box;
 }
 .decoration-gradient {
+  z-index: 0;
+  top: calc(var(--hero-position) - var(--gradient-gap) - var(--gradient-height));
   background: linear-gradient(
     90deg,
 	rgb(136, 111, 104) 3.3653847873210907%,
@@ -54,14 +58,15 @@ body.is-gradient-expanded::before {
 	rgb(61, 44, 46) 68.2692289352417%,
 	rgb(44, 38, 39) 95.19230723381042%
   );
-  height: 396px;
+  height: var(--gradient-height);
   opacity: 0.9;
   position: relative;
 	transform: scale(var(--gradient-scale));
 	transform-origin: center center;
-  filter: blur(72.25px);
+  filter: blur(48px);
 	transition: transform 0.12s linear, opacity 0.5s ease, filter 0.5s ease;
 	will-change: transform;
+  pointer-events: none;
 }
 
 .decoration-gradient.is-expanding {
@@ -70,8 +75,14 @@ body.is-gradient-expanded::before {
 }
 
 .hero-copy {
-	margin-top: var(--text-below-gradient);
-	padding-left: 2%;
+	position: absolute;
+	z-index: 1;
+	top: var(--hero-position);
+	left: 0;
+	width: 100%;
+	margin: 0;
+	padding: 0 clamp(1rem, 2vw, 2rem);
+	box-sizing: border-box;
 	transition: opacity 0.5s ease;
 }
 
@@ -120,17 +131,21 @@ h1.name {
 	position: relative;
 	z-index: 0;
 	line-height: 0.85;
-	font-size: min(13rem, 6.4vw);
+	font-size: clamp(2rem, calc(6.4vw + 0.5rem), 8rem);
 	font-family: "BBH Bartle";
 	white-space: nowrap;
 }
 
 h2.bio {
 	margin: 0.5rem 0 0;
+	max-width: 100%;
 	color: #4f3436;
-	font-size: 5rem;
+	font-size: clamp(1.125rem, 5vw, 4.75rem);
 	font-family: "BBH Bogle";
-	letter-spacing: 0.2rem;
+	line-height: 1.15;
+	letter-spacing: clamp(0.04rem, 0.2vw, 0.2rem);
+	overflow-wrap: anywhere;
+	text-wrap: balance;
 }
 
 .cursor {
@@ -263,6 +278,7 @@ html {
 
 .extras-content {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	width: min(100%, 880px);
 	gap: 1rem;
 	margin: auto;
@@ -303,6 +319,8 @@ html {
 
 .extras-feature {
 	display: grid;
+	min-width: 0;
+	box-sizing: border-box;
 	grid-template-columns: auto minmax(0, 1fr) auto;
 	align-items: center;
 	gap: clamp(1rem, 4vw, 2rem);
@@ -516,10 +534,6 @@ html {
 }
 
 @media (max-width: 1680px) {
-	h2.bio {
-		font-size: 4.75rem;
-	}
-
 	.link {
 		margin: 0 0.9rem;
 		font-size: 1.4rem;
@@ -527,10 +541,6 @@ html {
 }
 
 @media (max-width: 1440px) {
-	h2.bio {
-		font-size: 4.25rem;
-	}
-
 	.link {
 		margin: 0 0.75rem;
 		font-size: 1.3rem;
@@ -538,10 +548,6 @@ html {
 }
 
 @media (max-width: 1280px) {
-	h2.bio {
-		font-size: 3.75rem;
-	}
-
 	.link {
 		margin: 0 0.65rem;
 		font-size: 1.2rem;
@@ -549,10 +555,6 @@ html {
 }
 
 @media (max-width: 1100px) {
-	h2.bio {
-		font-size: 3.25rem;
-	}
-
 	.link {
 		margin: 0 0.5rem;
 		font-size: 1.05rem;
@@ -560,10 +562,6 @@ html {
 }
 
 @media (max-width: 900px) {
-	h2.bio {
-		font-size: 2.8rem;
-	}
-
 	.link {
 		margin: 0 0.4rem;
 		font-size: 0.9rem;
@@ -571,7 +569,19 @@ html {
 }
 
 @media (max-width: 720px) {
+	:root {
+		--hero-position: 55vh;
+		--gradient-height: clamp(3rem, 16vh, 11rem);
+		--gradient-gap: clamp(9rem, 14vh, 10rem);
+	}
+
 	.navbar {
+		display: flex;
+		width: max-content;
+		max-width: calc(100vw - 1rem);
+		box-sizing: border-box;
+		align-items: center;
+		justify-content: center;
 		padding: 0.8rem 1rem;
 		white-space: nowrap;
 	}
@@ -582,13 +592,18 @@ html {
 	}
 
 	.hero-copy {
-		padding-right: 1rem;
-		padding-left: 1rem;
+		top: 55vh;
+		transform: translateY(-50%);
 	}
 
-	h2.bio {
-		font-size: 2.6rem;
-		letter-spacing: 0.08rem;
+	.decoration-gradient {
+		filter: blur(40px);
+	}
+
+	h1.name {
+		max-width: 100%;
+		font-size: clamp(2rem, 11vw, 3.5rem);
+		white-space: normal;
 	}
 
 	.expanded-section {
@@ -661,11 +676,6 @@ html {
 		font-size: 0.82rem;
 	}
 
-	h2.bio {
-		font-size: 1.65rem;
-		letter-spacing: 0.04rem;
-	}
-
 	.project-grid {
 		grid-template-columns: 1fr;
 	}
@@ -692,10 +702,6 @@ html {
 }
 
 @media (max-width: 360px) {
-	h2.bio {
-		font-size: 1.35rem;
-	}
-
 	.link {
 		margin: 0 0.22rem;
 		font-size: 0.75rem;
@@ -809,4 +815,52 @@ html {
 .not-found-link:focus-visible {
 	transform: translateY(-2px);
 	background: #fff;
+}
+
+@media (max-width: 600px) {
+	.project {
+		grid-template-areas:
+			"copy"
+			"image";
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
+		margin: 0 0 1rem;
+	}
+
+	.project-image {
+		justify-self: center;
+		max-width: 100%;
+		height: clamp(150px, 45vw, 220px);
+		object-position: center;
+	}
+}
+
+@media (max-height: 400px) {
+	:root {
+		--hero-position: 55vh;
+		--gradient-height: clamp(2rem, 12vh, 4rem);
+		--gradient-gap: 7.5rem;
+	}
+
+	.decoration-gradient {
+		filter: blur(24px);
+	}
+
+	h1.name {
+		font-size: clamp(2rem, 8vw, 3.5rem);
+	}
+
+	h2.bio {
+		font-size: clamp(1rem, 4vw, 1.5rem);
+	}
+}
+
+@media (hover: none) and (pointer: coarse) {
+	body {
+		cursor: auto;
+	}
+
+	.cursor {
+		display: none;
+	}
 }
