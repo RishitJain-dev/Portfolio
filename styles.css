@@ -264,7 +264,7 @@ html {
 .extras-content {
 	display: grid;
 	width: min(100%, 880px);
-	gap: clamp(2rem, 6vh, 4rem);
+	gap: 1rem;
 	margin: auto;
 }
 
